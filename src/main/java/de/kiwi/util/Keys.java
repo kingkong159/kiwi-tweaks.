@@ -48,7 +48,7 @@ public final class Keys {
 
     public static void set(KeyMapping k, int code) {
         try {
-            InputConstants.Key key = InputConstants.Type.KEYBOARD.getOrCreate(code);
+            InputConstants.Key key = InputConstants.Type.KEYSYM.getOrCreate(code);
             Method m = null;
             for (Method mm : KeyMapping.class.getMethods())
                 if (mm.getName().equals("setKey") && mm.getParameterCount() == 1) m = mm;
