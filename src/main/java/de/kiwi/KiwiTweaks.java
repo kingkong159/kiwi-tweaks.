@@ -103,6 +103,6 @@ public final class KiwiTweaks implements ClientModInitializer {
     }
 
     private static KeyMapping key(String name, int code, KeyMapping.Category cat) {
-        return KeyMappingHelper.registerKeyMapping(new KeyMapping("key.kiwi_tweaks." + name, InputConstants.Type.KEYBOARD, code, cat));
+        return KeyMappingHelper.registerKeyMapping(new KeyMapping("key.kiwi_tweaks." + name, InputConstants.Type.KEYSYM, code, cat));
     }
 }
