@@ -1,0 +1,68 @@
+name: Mod bauen
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Code holen
+        uses: actions/checkout@v4
+
+      - name: Java 25 einrichten
+        uses: actions/setup-java@v4
+        with:
+          distribution: microsoft
+          java-version: '25'
+
+      - name: Gradle einrichten
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 'current'
+
+      - name: Mod bauen
+        id: build
+        run: gradle build --stacktrace 2>&1 | tee build-log.txt
+        continue-on-error: true
+
+      - name: API-Infos sammeln (hilft beim Reparieren)
+        if: always()
+        run: gradle apiInfo || true
+
+      - name: Fehler-Zusammenfassung
+        if: always()
+        run: |
+          echo "## Kiwi Tweaks Build" >> $GITHUB_STEP_SUMMARY
+          if ls build/libs/*.jar >/dev/null 2>&1 && ! grep -q "BUILD FAILED" build-log.txt; then
+            echo "✅ Erfolgreich! Lade unten bei **Artifacts** die Datei **kiwi-tweaks** herunter." >> $GITHUB_STEP_SUMMARY
+          else
+            echo "❌ Fehler beim Bauen. Die wichtigsten Zeilen:" >> $GITHUB_STEP_SUMMARY
+            echo '```' >> $GITHUB_STEP_SUMMARY
+            grep -E "error:|FAILED|What went wrong|Could not" -A2 build-log.txt | head -n 80 >> $GITHUB_STEP_SUMMARY || true
+            echo '```' >> $GITHUB_STEP_SUMMARY
+          fi
+
+      - name: Mod-Datei hochladen
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kiwi-tweaks
+          path: build/libs/*.jar
+          if-no-files-found: ignore
+
+      - name: Logs hochladen
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-logs
+          path: |
+            build-log.txt
+            build/api-info.txt
+          if-no-files-found: ignore
+
+      - name: Fehlschlag melden
+        if: steps.build.outcome == 'failure' || hashFiles('build/libs/*.jar') == ''
+        run: exit 1
