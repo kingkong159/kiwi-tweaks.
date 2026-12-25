@@ -12,11 +12,11 @@ jobs:
       - name: Code holen
         uses: actions/checkout@v4
 
-      - name: Java 25 einrichten
+      - name: Java 21 einrichten
         uses: actions/setup-java@v4
         with:
           distribution: microsoft
-          java-version: '25'
+          java-version: '21'
 
       - name: Gradle einrichten
         uses: gradle/actions/setup-gradle@v4
