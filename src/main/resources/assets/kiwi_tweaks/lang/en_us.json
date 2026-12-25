@@ -1,0 +1,16 @@
+{
+  "key.category.kiwi_tweaks.main": "Kiwi Tweaks",
+  "key.kiwi_tweaks.open": "Open Kiwi menu",
+  "key.kiwi_tweaks.cosmetics": "Particle effects on/off",
+  "key.kiwi_tweaks.hit_effect": "Hit effect on/off",
+  "key.kiwi_tweaks.item_model": "Item model on/off",
+  "key.kiwi_tweaks.totem": "Totem pop preview",
+  "key.kiwi_tweaks.glint": "Enchanting glint on/off",
+  "key.kiwi_tweaks.invsee": "InvSee: mark / open",
+  "key.kiwi_tweaks.armor_hud": "Armor HUD on/off",
+  "key.kiwi_tweaks.totem_counter": "Totem counter on/off",
+  "key.kiwi_tweaks.cps": "CPS display on/off",
+  "key.kiwi_tweaks.low_health": "Low health warning on/off",
+  "key.kiwi_tweaks.kits": "Kits: Missing Items",
+  "key.kiwi_tweaks.highlight": "Inventory highlight on/off"
+}

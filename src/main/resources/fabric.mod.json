@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "kiwi_tweaks",
+  "version": "${version}",
+  "name": "Kiwi Tweaks",
+  "description": "PvP-, Cosmetic- und Utility-Mod mit eigenem Kiwi-Menü.",
+  "authors": ["Stephan"],
+  "license": "MIT",
+  "icon": "assets/kiwi_tweaks/icon.png",
+  "environment": "client",
+  "entrypoints": { "client": ["de.kiwi.KiwiTweaks"] },
+  "mixins": ["kiwi_tweaks.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
